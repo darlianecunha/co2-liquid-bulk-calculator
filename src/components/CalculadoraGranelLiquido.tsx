@@ -88,7 +88,7 @@ export default function CalculadoraGranelLiquido({ t, regiao }: { t: Textos; reg
   const gridFactor = lerNumero(gridValue) / cfg.rede.divisor;
   const ops = resultado && gridValue.trim() && gridFactor >= 0
     ? calcularOps(resultado.energiaKWh, resultado.co2MgoT, gridFactor) : null;
-  const totalCredit = resultado ? resultado.co2MgoT * creditUnitValue : 0;
+  const totalCredit = resultado ? resultado.co2eT * creditUnitValue : 0; // CO2e: EU ETS covers CH4 and N2O from 2026
 
   return (
     <div className="p-4">
@@ -202,7 +202,7 @@ export default function CalculadoraGranelLiquido({ t, regiao }: { t: Textos; reg
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="creditValue" className="block text-xs font-medium text-slate-700">{c.price} ({moeda.code}/tCO₂)</label>
+                <label htmlFor="creditValue" className="block text-xs font-medium text-slate-700">{c.price} ({moeda.code}/tCO₂e)</label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-medium">{moeda.symbol}</span>
                   <input id="creditValue" type="text" inputMode="decimal"
@@ -217,7 +217,7 @@ export default function CalculadoraGranelLiquido({ t, regiao }: { t: Textos; reg
                 ) : (
                   <>
                     <p className="text-slate-500">{c.refLabels[moeda.code]}</p>
-                    <p className="font-mono font-semibold text-green-700">{moeda.symbol} {fmt(moeda.ref)} / tCO₂</p>
+                    <p className="font-mono font-semibold text-green-700">{moeda.symbol} {fmt(moeda.ref)} / tCO₂e</p>
                     <p className="text-slate-400 mt-0.5">{c.refNote}</p>
                   </>
                 )}
@@ -283,7 +283,7 @@ export default function CalculadoraGranelLiquido({ t, regiao }: { t: Textos; reg
                   {creditUnitValue > 0 ? (
                     <>
                       <p className="font-mono font-bold text-xl text-green-600 leading-none">{moeda.symbol} {fmt(totalCredit)}</p>
-                      <p className="text-xs text-slate-400">× {moeda.symbol} {fmt(creditUnitValue)}/t</p>
+                      <p className="text-xs text-slate-400">× {moeda.symbol} {fmt(creditUnitValue)}/tCO₂e</p>
                     </>
                   ) : (
                     <p className="text-xs text-slate-400 pt-1">{moeda.symbol} · {c.enterPrice}</p>
