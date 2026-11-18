@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/(br|eu)", "destination": "/index.html" }]
+}
