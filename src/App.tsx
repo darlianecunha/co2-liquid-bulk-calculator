@@ -20,6 +20,16 @@ export default function App() {
     document.documentElement.lang = cfg.lang;
     document.title = t.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.meta.description);
+    // Canonical and og:url follow the active version (/eu or /br) for search engines
+    const url = "https://www.decarbport.com" + cfg.path;
+    let canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canon) {
+      canon = document.createElement("link");
+      canon.rel = "canonical";
+      document.head.appendChild(canon);
+    }
+    canon.href = url;
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
   }, [regiao]);
 
   useEffect(() => {
