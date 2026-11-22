@@ -41,6 +41,7 @@ const LINKS = {
   portData: "https://www.brazilportdata.com",
   cstp: "https://doi.org/10.1016/j.cstp.2026.102005",
   site: "https://ribeirocunha.com",
+  portcall: "https://portcall-co2.vercel.app/",
   euEts: "https://climate.ec.europa.eu/eu-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en",
   fuelEu: "https://eur-lex.europa.eu/eli/reg/2023/1805/oj",
   afir: "https://eur-lex.europa.eu/eli/reg/2023/1804/oj",
@@ -72,7 +73,7 @@ const eu = {
   },
   calc: {
     title: "Calculator: tankers at berth",
-    subtitle: "Auxiliary engine CO₂ at berth and what shore power would avoid · liquid bulk vessels",
+    subtitle: "Tankers (liquid bulk) only · auxiliary engine CO₂ at berth and what shore power would avoid",
     loadExample: "Load example (Aframax, 36 h)",
     clear: "Clear",
     legendVessel: "Vessel identification",
@@ -169,7 +170,7 @@ const eu = {
   },
   footer: {
     credit: "Developed by Darliane Ribeiro Cunha",
-    note: "This page covers liquid bulk vessels at berth. Port-level inventories and multi-phase accounting are available on request via",
+    note: "This calculator covers tankers at berth only. For other ship types and a CO₂ inventory of every call at your port, use",
     copyright: "© 2026 Darliane Ribeiro Cunha. All rights reserved. Power and emission reference values are from the IMO Fourth GHG Study 2020 and MEPC resolutions.",
   },
 };
@@ -196,7 +197,7 @@ const br: Textos = {
   },
   calc: {
     title: "Calculadora: navios-tanque atracados",
-    subtitle: "CO₂ do motor auxiliar no berço e o que a energia de terra evitaria · granel líquido",
+    subtitle: "Somente navios-tanque (granel líquido) · CO₂ do motor auxiliar no berço e o que a energia de terra evitaria",
     loadExample: "Carregar exemplo (Handymax, 30 h)",
     clear: "Limpar",
     legendVessel: "Identificação do navio",
@@ -305,7 +306,7 @@ const br: Textos = {
   },
   footer: {
     credit: "Desenvolvido por Darliane Ribeiro Cunha",
-    note: "Esta página cobre navios de granel líquido atracados. Inventários por porto e contabilização multifase estão disponíveis sob consulta em",
+    note: "Esta calculadora cobre apenas navios-tanque atracados. Para outros tipos de navio e o inventário de CO₂ de todas as escalas do seu porto, use",
     copyright: "© 2026 Darliane Ribeiro Cunha. Todos os direitos reservados. Os valores de referência de potência e emissão são do Fourth IMO GHG Study 2020 e das resoluções MEPC.",
   },
 };

@@ -13,7 +13,7 @@ export default function SiteFooter({ t }: { t: Textos }) {
       </p>
       <p>
         {t.footer.note}{" "}
-        <a className="underline hover:text-slate-600" target="_blank" rel="noopener" href={LINKS.site}>ribeirocunha.com</a>.
+        <a className="underline hover:text-slate-600" target="_blank" rel="noopener" href={LINKS.portcall}>PortCall CO₂</a>.
       </p>
       <p className="pt-2 text-slate-500">{t.footer.copyright}</p>
     </footer>
