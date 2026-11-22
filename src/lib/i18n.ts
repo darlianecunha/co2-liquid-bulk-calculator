@@ -168,9 +168,9 @@ const eu = {
     citeSoftware: "Software",
   },
   footer: {
-    credit: "Platform and methodology by Darliane Ribeiro Cunha and Clóvis Oliveira",
+    credit: "Developed by Darliane Ribeiro Cunha",
     note: "This page covers liquid bulk vessels at berth. Port-level inventories and multi-phase accounting are available on request via",
-    copyright: "© 2026 Darliane Ribeiro Cunha and Clóvis Oliveira. All rights reserved. Power and emission reference values are from the IMO Fourth GHG Study 2020 and MEPC resolutions.",
+    copyright: "© 2026 Darliane Ribeiro Cunha. All rights reserved. Power and emission reference values are from the IMO Fourth GHG Study 2020 and MEPC resolutions.",
   },
 };
 
@@ -304,9 +304,9 @@ const br: Textos = {
     citeSoftware: "Software",
   },
   footer: {
-    credit: "Plataforma e metodologia de Darliane Ribeiro Cunha e Clóvis Oliveira",
+    credit: "Desenvolvido por Darliane Ribeiro Cunha",
     note: "Esta página cobre navios de granel líquido atracados. Inventários por porto e contabilização multifase estão disponíveis sob consulta em",
-    copyright: "© 2026 Darliane Ribeiro Cunha e Clóvis Oliveira. Todos os direitos reservados. Os valores de referência de potência e emissão são do Fourth IMO GHG Study 2020 e das resoluções MEPC.",
+    copyright: "© 2026 Darliane Ribeiro Cunha. Todos os direitos reservados. Os valores de referência de potência e emissão são do Fourth IMO GHG Study 2020 e das resoluções MEPC.",
   },
 };
 

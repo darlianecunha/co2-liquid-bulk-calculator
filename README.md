@@ -132,7 +132,7 @@ Open `http://localhost:5173` in your browser.
 
 ## About
 
-The platform was developed by **Darliane Cunha**. The emissions calculation methodology was developed by **Clóvis Oliveira, Darliane Cunha and Vitor Santos**.
+The platform and the calculator were developed by **Darliane Cunha**. The calculation follows the method published in Cunha et al. (2026), *Case Studies on Transport Policy*, 26, 102005, https://doi.org/10.1016/j.cstp.2026.102005.
 
 This public module is part of a broader system for **unit-based emissions registration per vessel call**, which includes per-vessel tracking, integration with port operational data, and report generation for CSRD, GRI, and IMO regulatory compliance.
 

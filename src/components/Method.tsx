@@ -106,13 +106,13 @@ export default function Method({ t, locale }: { t: Textos; locale: string }) {
           <p>{m.citeIntro}</p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
-              Cunha, D. R., &amp; Oliveira, C. B. M. (2026). <em>{m.citeTool}</em>. <a className="text-blue-600 hover:underline" href="https://www.decarbport.com">https://www.decarbport.com</a>
+              Cunha, D. R. (2026). <em>{m.citeTool}</em>. <a className="text-blue-600 hover:underline" href="https://www.decarbport.com">https://www.decarbport.com</a>
             </li>
             <li>
               Cunha, D. R., Oliveira, C. B. M., Santos, V. R. P., &amp; Pinheiro, R. E. P. (2026). At-berth CO₂ emissions at a Brazilian bulk-heavy multi-cargo port: Drivers, shore power potential and implications for port decarbonisation management. <em>Case Studies on Transport Policy</em>, 26, 102005. <a className="text-blue-600 hover:underline" target="_blank" rel="noopener" href={LINKS.cstp}>https://doi.org/10.1016/j.cstp.2026.102005</a>
             </li>
             <li>
-              Cunha, D. R., &amp; Oliveira, C. B. M. (2026). <em>maritime-co2: OPS-avoidable at-berth CO₂ for liquid bulk (tanker) vessels</em> [{m.citeSoftware}]. Zenodo. <a className="text-blue-600 hover:underline" target="_blank" rel="noopener" href={LINKS.maritimeco2}>https://doi.org/10.5281/zenodo.20708090</a>
+              Cunha, D. R. (2026). <em>maritime-co2: OPS-avoidable at-berth CO₂ for liquid bulk (tanker) vessels</em> [{m.citeSoftware}]. Zenodo. <a className="text-blue-600 hover:underline" target="_blank" rel="noopener" href={LINKS.maritimeco2}>https://doi.org/10.5281/zenodo.20708090</a>
             </li>
           </ul>
         </div>
