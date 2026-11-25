@@ -61,7 +61,7 @@ const eu = {
   tabsLabel: "Audience",
   landing: {
     h1: "Port-call emissions accounting",
-    intro: "Activity-based CO₂ estimates for ships in port, by operating phase, with IMO emission factors. Built from harmonised inventories of 30,972 port calls at two Brazilian ports (2019 to 2025), now being extended to European ports.",
+    intro: "Activity-based CO₂ estimates for ships in port, by operating phase, with IMO emission factors. Built from harmonised inventories of 30,972 port calls at three Brazilian ports (Itaguaí, Itaqui and Paranaguá, 2019 to 2025), now being extended to European ports.",
     btnCalc: "Open the calculator",
     btnMethod: "Method and sources",
     cards: [
@@ -185,7 +185,7 @@ const br: Textos = {
   tabsLabel: "Público",
   landing: {
     h1: "Contabilização de emissões por escala portuária",
-    intro: "Estimativas de CO₂ pelo método de atividade para navios no porto, por fase operacional, com fatores de emissão da IMO. Construído a partir de inventários harmonizados de 30.972 escalas em dois portos brasileiros (2019 a 2025).",
+    intro: "Estimativas de CO₂ pelo método de atividade para navios no porto, por fase operacional, com fatores de emissão da IMO. Construído a partir de inventários harmonizados de 30.972 escalas em três portos brasileiros (Itaguaí, Itaqui e Paranaguá, 2019 a 2025).",
     btnCalc: "Abrir a calculadora",
     btnMethod: "Método e fontes",
     cards: [
