@@ -9,6 +9,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="DecarbPort: activity-based CO₂ emissions accounting for ships in port. Calculator for tankers at berth with IMO GHG Study 2020 factors; open library maritimeco2." />
     <title>DecarbPort · Port-call CO₂ emissions</title>
+    <link rel="canonical" id="canonical" href="https://www.decarbport.com/" />
+    <script>
+      (function () {
+        var p = location.pathname.replace(/\/+$/, '');
+        if (p === '/br' || p === '/eu') {
+          var url = 'https://www.decarbport.com' + p;
+          document.getElementById('canonical').href = url;
+          var og = document.querySelector('meta[property="og:url"]');
+          if (og) og.setAttribute('content', url);
+        }
+      })();
+    </script>
     <link rel="alternate" hreflang="pt-BR" href="https://www.decarbport.com/br" />
     <link rel="alternate" hreflang="en" href="https://www.decarbport.com/eu" />
     <link rel="alternate" hreflang="x-default" href="https://www.decarbport.com/" />
