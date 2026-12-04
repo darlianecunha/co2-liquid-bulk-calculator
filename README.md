@@ -1,6 +1,6 @@
 # CO₂ Emissions Calculator — Liquid Bulk Vessels
 
-> Port stay emissions: Auxiliary Engine (OPS) · Manoeuvring · Boiler
+> Auxiliary-engine CO₂ at berth, and what shore power (OPS) would avoid
 
 [![Live](https://img.shields.io/badge/status-live-success)](https://www.decarbport.com/)
 [![Methodology](https://img.shields.io/badge/Methodology-IMO%20GHG%20Study%202020-blue)](https://www.imo.org)
@@ -10,11 +10,11 @@
 
 ## About
 
-This repository provides a **CO₂ emissions calculator for liquid bulk vessels (tankers) during port operations**, covering the three emission modules during port stay:
+This repository provides a **CO₂ emissions calculator for liquid bulk vessels (tankers) at berth**. It covers one module:
 
-- **Auxiliary Engine (OPS)** — emissions during the full berthing period
-- **Manoeuvring** — emissions during port entry and exit
-- **Boiler** — emissions from the oil-fired boiler during the berthing period
+- **Auxiliary engine (OPS)**: emissions of the auxiliary engines during the full berthing period, which is the load that onshore power supply (OPS) replaces. The calculator also reports the net avoided emissions when the same energy comes from the grid.
+
+Manoeuvring and boilers are not calculated here. Shore power does not replace boilers (cargo heating, tank cleaning, inert gas), and manoeuvring and anchorage lie outside the at-berth figure, so total in-port emissions of a tanker are higher. The [maritimeco2](https://github.com/darlianecunha/maritimeco2) library covers the three phases.
 
 > **Note:** This tool covers liquid bulk vessels only. The complete methodology for multiple vessel types, the unit-based emissions registry system, and the port monitoring integration are part of a proprietary solution. See [Contact](#contact) for enquiries.
 
@@ -22,7 +22,7 @@ This repository provides a **CO₂ emissions calculator for liquid bulk vessels 
 
 ## Methodology
 
-Calculations follow the **Fourth IMO GHG Study 2020** and regulation **MEPC.282(70)**.
+Calculations follow the **Fourth IMO GHG Study 2020**, with the carbon conversion factor from **IMO MEPC.282(70)** and the CH₄ and N₂O factors from **MEPC.391(81)** (see Normative References).
 
 ### General formula
 
@@ -32,17 +32,15 @@ Fuel (t)       = Energy × SFC / 1,000,000
 CO₂ (t)        = Fuel × Emission Factor
 ```
 
-### Parameters by module
+### Parameters
 
 | Module | Power (kW) | SFC (g/kWh) | CO₂ Factor (tCO₂/t) |
 |---|---|---|---|
-| Auxiliary Engine (OPS) | IMO table by DWT | 185 | 3.206 (MGO/MDO) |
-| Manoeuvring | IMO table by DWT | 185 | 3.206 (MGO/MDO) |
-| Boiler | IMO table by DWT | 320 | 3.206 (MGO/MDO) |
+| Auxiliary engine at berth (OPS) | IMO Table 17 by DWT | 185 | 3.206 (MGO/MDO) |
 
 ### Power by vessel class (Liquid Bulk)
 
-**Auxiliary Engine — at berth:**
+**Auxiliary engine at berth, oil tankers:**
 
 | Class | DWT | Power (kW) |
 |---|---|---|
@@ -57,7 +55,16 @@ CO₂ (t)        = Fuel × Emission Factor
 | VLCC | 200,000 – 320,000 | 2,500 |
 | ULCC | > 320,000 | 2,500 |
 
-> Source: Fourth IMO GHG Study 2020, Table 23 — Auxiliary engine load factors and power.
+> Source: Fourth IMO GHG Study 2020, Table 17 (auxiliary engine power at berth, by ship type and size).
+
+Chemical tankers (by DWT) and liquefied gas tankers (by cargo capacity in m³) use their own rows of the same table:
+
+| Chemical tanker, DWT | Power (kW) | | Gas tanker, capacity (m³) | Power (kW) |
+|---|---|---|---|---|
+| up to 4,999 | 110 | | up to 49,999 | 240 |
+| 5,000 – 19,999 | 330 | | 50,000 – 99,999 | 1,700 |
+| 20,000 and above | 790 | | 100,000 – 199,999 | 2,500 |
+| | | | 200,000 and above | 6,750 |
 
 ### CO₂ equivalent (CO₂e)
 
@@ -68,6 +75,19 @@ CO₂e = CO₂ + (28 × CH₄) + (265 × N₂O)
 ```
 
 For MGO: `CH₄ = 0.00005 tCH₄/t fuel` · `N₂O = 0.00018 tN₂O/t fuel`
+
+### Shore power (OPS): net avoided emissions
+
+```
+Grid CO₂ (t)  = Energy (MWh) × grid emission factor (tCO₂/MWh)
+Net avoided   = Auxiliary-engine CO₂ − Grid CO₂
+```
+
+The ship is assumed to draw from shore the same energy the auxiliary engine would have produced (conversion losses not included). Default grid factors: Brazil, 0.0461 tCO₂/MWh (annual average of the national grid, SIN, 2025, MCTI); Europe, 178 gCO₂e/kWh (EU-27 average in 2025, EEA). Both can be changed in the tool.
+
+### Carbon price (reference)
+
+The tool prices the emissions with a dated reference value, not a live quote: EU ETS allowance (EUA) EEX auction clearing price of 3 December 2026, EUR 83.92/t, converted with the Banco Central do Brasil PTAX selling rates of 3 December 2026 (EUR 1 = R$ 6.0696; US$ 1 = R$ 5.6065) to US$ 90.85/t and R$ 509.36/t. The values are in `MOEDAS` (`src/lib/co2-granelliquido.ts`) and in the texts of `src/lib/i18n.ts`; update both together.
 
 ---
 
@@ -85,7 +105,7 @@ For MGO: `CH₄ = 0.00005 tCH₄/t fuel` · `N₂O = 0.00018 tN₂O/t fuel`
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR-USERNAME/co2-liquid-bulk-calculator.git
+git clone https://github.com/darlianecunha/co2-liquid-bulk-calculator.git
 cd co2-liquid-bulk-calculator
 
 # Install dependencies
@@ -101,14 +121,13 @@ Open `http://localhost:5173` in your browser.
 
 ## How to Use
 
-1. Enter the vessel's **DWT** (Deadweight Tonnage)
-2. Select the **berthing and unberthing dates/times**
-3. Enter the **manoeuvring hours** (port entry and exit)
-4. The calculator automatically returns:
-   - CO₂ per module (Auxiliary Engine, Manoeuvring, Boiler)
-   - Total CO₂ in tonnes
+1. Enter the vessel's **DWT** (Deadweight Tonnage), or the cargo capacity in m³ for a gas tanker, and the cargo type (the vessel type is suggested from the cargo and can be changed)
+2. Select the **berthing and unberthing dates/times**, or enter the **hours at berth** directly
+3. The calculator automatically returns:
+   - Auxiliary-engine CO₂ at berth, in tonnes (MGO)
    - CO₂ equivalent (tCO₂eq) per MEPC.391(81)
-   - Estimated carbon credit value (R$/tCO₂)
+   - Carbon value in EUR, USD or BRL (reference price, editable)
+   - Shore power (OPS): grid CO₂ and net avoided emissions, for the grid emission factor in the field
 
 ---
 
@@ -116,7 +135,7 @@ Open `http://localhost:5173` in your browser.
 
 - This calculator is designed for **liquid bulk vessels (tankers)**, using the power tables specific to this vessel category.
 - Power values are **representative averages by DWT range**, as per the IMO GHG Study 2020. Actual values may vary by vessel.
-- The carbon credit factor is a market reference value and does not constitute a financial quotation.
+- The carbon price is a dated market reference value (see Carbon price above) and does not constitute a financial quotation.
 - This tool **does not replace** a certified emissions inventory or a GHG report for regulatory purposes.
 
 ---
@@ -124,8 +143,8 @@ Open `http://localhost:5173` in your browser.
 ## Normative References
 
 - IMO (2020). *Fourth IMO GHG Study 2020 — Full Report and Annexes*. International Maritime Organization, London.
-- IMO (2016). *MEPC.282(70) — 2016 Guidelines on the method of calculation of the attained EEDI for new ships*. Annex 5: Conversion factors.
-- IMO (2023). *MEPC.391(81) — 2023 IMO Strategy on Reduction of GHG Emissions from Ships*.
+- IMO (2016). *Resolution MEPC.282(70): 2016 Guidelines for the development of a Ship Energy Efficiency Management Plan (SEEMP)*. Carbon conversion factor (CF) for MGO/MDO.
+- IMO (2024). *Resolution MEPC.391(81): 2024 Guidelines on life cycle GHG intensity of marine fuels (2024 LCA Guidelines)*. CH₄ and N₂O factors.
 - IPCC (2014). *Fifth Assessment Report (AR5) — GWP100 values for CH₄ and N₂O*.
 
 ---
