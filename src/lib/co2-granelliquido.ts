@@ -71,15 +71,15 @@ export const GWP_CH4 = 28;         // GWP100 IPCC AR5
 export const GWP_N2O = 265;        // GWP100 IPCC AR5
 
 // Reference carbon prices: dated starting values, to be checked against the price of the day.
-// EUR: EU ETS allowance (EUA) settlement of 9 Nov 2026 (87.55 EUR/t).
-// USD and BRL: the same EUA converted with the PTAX rates of 10 Nov 2026
-// (USD 5.5840 BRL, EUR 6.2317 BRL). Brazil has no carbon price of its own yet (SBCE not trading).
+// EUR: EU ETS allowance (EUA), EEX primary-market auction clearing price of 3 Dec 2026 (83.92 EUR/t).
+// USD and BRL: the same EUA converted with the Banco Central do Brasil PTAX (selling) rates of 3 Dec 2026
+// (USD 5.6065 BRL, EUR 6.0696 BRL): BRL = 83.92 × 6.0696 = 509.36; USD = 509.36 / 5.6065 = 90.85. Brazil has no carbon price of its own yet (SBCE not trading).
 // Labels live in src/lib/i18n.ts; update both together.
 export interface Moeda { code: "EUR" | "USD" | "BRL"; symbol: string; ref: number | null }
 export const MOEDAS: Moeda[] = [
-  { code: "EUR", symbol: "€",  ref: 87.55 },
-  { code: "USD", symbol: "$",  ref: 97.71 },
-  { code: "BRL", symbol: "R$", ref: 545.59 },
+  { code: "EUR", symbol: "€",  ref: 83.92 },
+  { code: "USD", symbol: "$",  ref: 90.85 },
+  { code: "BRL", symbol: "R$", ref: 509.36 },
 ];
 
 // Cargo types for liquid bulk
